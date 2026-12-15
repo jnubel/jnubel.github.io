@@ -1,11 +1,15 @@
-title: "Prénom Nom"
-description: "Musique et recherche"
+title: "Jonathan Nubel"
+description: "violon historique // recherche musicologique"
 lang: fr
 timezone: Europe/Paris
 future: true   # indispensable : sinon les dates à venir sont ignorées
-email: "contact@example.org"
+email: "jnubel@gmx.com"
 reseaux:
-  Spotify: "https://open.spotify.com/"
+  Spotify: "https://open.spotify.com/intl-fr/artist/2eFkkGW4h7FbxJqmiUaKWZ"
+  YouTube: "htpps://youtube.com/channel/UCpvvSLfexJNXhZHJBKnCtXg"
+  GitHub: "https://jnubel.github.com"
+  Instagram: ""
+  Facebook: ""
 collections:
   agenda: {output: false}
   publications: {output: false}
