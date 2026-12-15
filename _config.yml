@@ -6,10 +6,8 @@ future: true   # indispensable : sinon les dates à venir sont ignorées
 email: "jnubel@gmx.com"
 reseaux:
   Spotify: "https://open.spotify.com/intl-fr/artist/2eFkkGW4h7FbxJqmiUaKWZ"
-  YouTube: "htpps://youtube.com/channel/UCpvvSLfexJNXhZHJBKnCtXg"
+  YouTube: "https://youtube.com/channel/UCpvvSLfexJNXhZHJBKnCtXg"
   GitHub: "https://github.com/jnubel"
-  Instagram: ""
-  Facebook: ""
 collections:
   agenda: {output: false}
   publications: {output: false}
