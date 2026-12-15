@@ -1,0 +1,14 @@
+---
+title: Discographie
+permalink: /discographie/
+---
+<ul class="grille">
+{% assign liste = site.disques | sort: "annee" | reverse %}
+{% for d in liste %}<li>
+  {% if d.pochette %}<img src="{{ d.pochette | relative_url }}" alt="Pochette de {{ d.titre | escape }}" loading="lazy">{% endif %}
+  <h2>{{ d.titre | escape }}</h2>
+  <p>{{ d.annee }}{% if d.label %}, {{ d.label | escape }}{% endif %}</p>
+  {{ d.content | markdownify }}
+  {% for l in d.liens %}<a href="{{ l[1] }}">{{ l[0] }}</a> {% endfor %}
+</li>{% endfor %}
+</ul>

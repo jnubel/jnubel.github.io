@@ -1,7 +1,6 @@
-<!DOCTYPE html>
-<html>
-<body>
-<h1>Under construction.</h1>
-<p>A new fresh website here soon...</p>
-</body>
-</html>
+---
+title: Accueil
+---
+<h1>{{ site.description }}</h1>
+<h2>Prochains concerts</h2>
+{% include evenements.html quand="avenir" categorie="concert" %}

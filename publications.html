@@ -1,0 +1,14 @@
+---
+title: Publications
+permalink: /publications/
+---
+<ul class="liste">
+{% assign liste = site.publications | sort: "annee" | reverse %}
+{% for p in liste %}<li>
+  <time>{{ p.annee }}</time>
+  <h2>{{ p.titre | escape }}</h2>
+  <p>{{ p.auteurs | escape }}{% if p.support %}. <em>{{ p.support | escape }}</em>{% endif %}</p>
+  {{ p.content | markdownify }}
+  {% if p.lien %}<a href="{{ p.lien }}">Consulter la publication</a>{% endif %}
+</li>{% endfor %}
+</ul>

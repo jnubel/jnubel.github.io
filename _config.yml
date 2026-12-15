@@ -1,1 +1,17 @@
-theme: jekyll-theme-tactile
+title: "Prénom Nom"
+description: "Musique et recherche"
+lang: fr
+timezone: Europe/Paris
+future: true   # indispensable : sinon les dates à venir sont ignorées
+email: "contact@example.org"
+reseaux:
+  Spotify: "https://open.spotify.com/"
+collections:
+  agenda: {output: false}
+  publications: {output: false}
+  disques: {output: false}
+  medias: {output: false}
+defaults:
+  - scope: {path: ""}
+    values: {layout: default}
+exclude: [inbox, scripts, README.md, Gemfile, Gemfile.lock, vendor]

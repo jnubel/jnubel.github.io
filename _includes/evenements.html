@@ -1,0 +1,22 @@
+{% assign auj = site.time | date: "%Y%m%d" | plus: 0 %}
+{% assign liste = site.agenda | sort: "date" %}
+{% if include.quand == "passe" %}{% assign liste = liste | reverse %}{% endif %}
+{% assign n = 0 %}
+<ul class="liste">
+{% for e in liste %}
+  {% assign fin = e.date_fin | default: e.date %}
+  {% assign j = fin | date: "%Y%m%d" | plus: 0 %}
+  {% if j < auj %}{% assign statut = "passe" %}{% else %}{% assign statut = "avenir" %}{% endif %}
+  {% if statut != include.quand %}{% continue %}{% endif %}
+  {% if include.categorie and e.categorie != include.categorie %}{% continue %}{% endif %}
+  {% assign n = n | plus: 1 %}
+  <li>
+    <time datetime="{{ e.date | date: '%Y-%m-%d' }}">{% include date.html d=e.date %}{% if e.heure %}, {{ e.heure }}{% endif %}</time>
+    <h3>{{ e.titre | escape }}</h3>
+    <p>{{ e.lieu | escape }}{% if e.ville %}, {{ e.ville | escape }}{% endif %}</p>
+    {{ e.content | markdownify }}
+    {% if e.lien %}<a href="{{ e.lien }}">Informations et réservation</a>{% endif %}
+  </li>
+{% endfor %}
+</ul>
+{% if n == 0 %}<p>Aucune date pour le moment.</p>{% endif %}

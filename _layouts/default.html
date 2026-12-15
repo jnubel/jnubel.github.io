@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.url != "/" %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header>
+  <a class="nom" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <nav>
+  {% assign menu = "Bio:/bio/,Agenda:/agenda/,Discographie:/discographie/,Publications:/publications/,Médias:/medias/,Contact:/contact/" | split: "," %}
+  {% for item in menu %}{% assign p = item | split: ":" %}<a href="{{ p[1] | relative_url }}"{% if page.url == p[1] %} aria-current="page"{% endif %}>{{ p[0] }}</a>{% endfor %}
+  </nav>
+</header>
+<main id="contenu">
+{% if page.url != "/" %}<h1>{{ page.title }}</h1>{% endif %}
+{{ content }}
+</main>
+</body>
+</html>

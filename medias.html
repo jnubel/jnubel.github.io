@@ -1,0 +1,13 @@
+---
+title: Médias
+permalink: /medias/
+---
+<ul class="grille">
+{% for m in site.medias reversed %}<li>
+  {% if m.format == "photo" %}<img src="{{ m.fichier | relative_url }}" alt="{{ m.alt | default: m.titre | escape }}" loading="lazy">
+  {% elsif m.format == "audio" and m.fichier %}<audio controls preload="none" src="{{ m.fichier | relative_url }}"></audio>{% endif %}
+  <h2>{{ m.titre | escape }}</h2>
+  {% if m.credit %}<p>Crédit : {{ m.credit | escape }}</p>{% endif %}
+  {% if m.url %}<a href="{{ m.url }}">{% if m.format == "video" %}Voir la vidéo{% else %}Écouter ou voir{% endif %}</a>{% endif %}
+</li>{% endfor %}
+</ul>
